@@ -17,21 +17,33 @@ Builds use `gradle/actions/setup-gradle` (Gradle 8.14.2) +
 `android-actions/setup-android` (platform `android-37.0`, build-tools
 `37.0.0`); no local Gradle build is required or used for verification.
 
+## On-device verification (2026-12-14, real `lisa`)
+
+Evidence bundle: [`verification/lisa-2026-12-14/`](verification/lisa-2026-12-14/README.md).
+
+- Install/launch/preview/still/video: **verified** (fixed APK run 49401168211,
+  SHA-256 `299a4bd5…fb00`; first build crash on cameraId selection found+fixed).
+- EIS: **verified HW ON** — HAL advertises `[0 1]`, session
+  `videoStabilizationMode=[ON]`, negotiator `HARDWARE_ON`; vendor caps
+  `previewSupported=1`, `1080p60fpsSupported=1`, `60fpsSupported=0`.
+- OIS: **verified absent** — advertised `[0]` only, session `[OFF]`.
+- 64MP: max advertised JPEG stream 3472×3472; full-res QCFA not public (as documented).
+
 ## Feature status
 
 | Area | Status |
 |---|---|
 | Feature matrix + EIS/OIS RE | Done (re-camera-app) |
-| Photo / Video capture (CameraX) | Implemented, CI-build verified; on-device pending |
-| Standard HW EIS negotiation | Implemented; HAL advertising on `lisa` unverified without a handset |
+| Photo / Video capture (CameraX) | **Verified on device** 2026-12-14 (JPEG stills + 18.9 s H.264 720p) |
+| Standard HW EIS negotiation | **Verified on device**: HARDWARE_ON, session `[ON]` |
 | Software gyro EIS fallback + CSV log | Implemented + unit-tested; preview compensation only |
 | SuperEIS / SuperEIS Pro | **Not ported** — CamX-private session op mode; fallback documented |
-| OIS | Probed, expected absent on `lisa` main module; never faked |
-| 64MP capture | Max advertised JPEG stream picker (QCFA remosaic is vendor-only) |
+| OIS | **Verified absent** on device (advertised `[0]`, session `[OFF]`) |
+| 64MP capture | Verified: max advertised stream 3472×3472; QCFA remosaic vendor-only |
 | Portrait | Software background-blur approximation |
 | Night / Pro manual | Manual exposure/ISO via interop when advertised |
 | Slow-Mo / Time-Lapse / Panorama | HSR-gated record / 1 fps interval capture / experimental naive stitch |
 | Watermark / Voice / Burst / Torch / Zoom | Implemented |
 | Documents correction, filters, beauty, hand-gesture, Mimoji, dual-video, dolly-zoom, clone, HDR10 video, AI-video | **Not ported** (proprietary/HAL-private; rationale per matrix row) |
 | AOSP ROM priv-app integration | Documented path in camera-ui README; standalone APK is primary |
-| On-device verification | Pending a connected `lisa` — evidence script ready |
+| On-device verification | **Done 2026-12-14** — see bundle above |

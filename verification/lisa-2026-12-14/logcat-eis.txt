@@ -1,0 +1,12 @@
+--------- beginning of main
+12-14 21:57:39.724 26795 26795 W CameraCore: withAudioPermission() unavailable in this CameraX build; video-only
+12-14 21:57:39.725 26795 26795 I CameraCore: recording -> /data/user/0/org.micam.lisa.camera/cache/micam/VID_20261214_215739.mp4 (audio=true)
+12-14 21:58:00.622 26795 26795 W CameraCore: withAudioPermission() unavailable in this CameraX build; video-only
+12-14 21:58:00.622 26795 26795 I CameraCore: recording -> /data/user/0/org.micam.lisa.camera/cache/micam/VID_20261214_215800.mp4 (audio=true)
+
+--- extended EisEngine/CaptureProbe/CameraCore tail ---
+12-14 21:57:39.724 26795 26795 W CameraCore: withAudioPermission() unavailable in this CameraX build; video-only
+12-14 21:57:39.725 26795 26795 I CameraCore: recording -> /data/user/0/org.micam.lisa.camera/cache/micam/VID_20261214_215739.mp4 (audio=true)
+12-14 21:58:00.622 26795 26795 W CameraCore: withAudioPermission() unavailable in this CameraX build; video-only
+12-14 21:58:00.622 26795 26795 I CameraCore: recording -> /data/user/0/org.micam.lisa.camera/cache/micam/VID_20261214_215800.mp4 (audio=true)
+12-14 21:58:45.114 26195 26195 I adbd    : adbd service requested 'shell,v2,TERM=xterm-256color:export ANDROID_LOG_TAGS=''; exec logcat '-d' '-s' 'EisEngine' 'CameraCore' 'CaptureProbe' 'MiCamLisa''

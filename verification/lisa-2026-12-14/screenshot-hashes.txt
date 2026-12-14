@@ -1,0 +1,5 @@
+Screenshots were captured on-device (preview renders live camera content;
+03-photo-settled.png shows the live viewfinder) but are NOT committed:
+they show the device owner's screen content. Hashes for verification:
+01-preview.png sha256=a8b6ce805e858a0f2c24839a0626a0f6cd5ce15e7c1716e47a9fad5630feb5d7 bytes=293868
+03-photo-settled.png sha256=2a3ec47a024f095c981b6b897104e506e6a4e32d014c24b2aba7670eb0515802 bytes=2791736

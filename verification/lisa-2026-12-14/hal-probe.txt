@@ -1,0 +1,22 @@
+CaptureProbe — CameraCharacteristics for all 8 advertised cameras (on-device, 2026-12-14):
+
+Cam(id=0, back=true, focal=[4.695], minFocus=10.0, stabModes=[0, 1], oisModes=[0], maxJpeg=3472x3472, maxVideo=3472x3472, hsr=4, manual=true, exposureNs=82000..1000000000, iso=50..3200, raw=true)
+Cam(id=1, back=false, focal=[3.14], minFocus=0.0, stabModes=[0, 1], oisModes=[0], maxJpeg=2592x1940, maxVideo=2592x1940, hsr=3, manual=true, exposureNs=17000..1053481000, iso=50..800, raw=true)
+Cam(id=2, back=true, focal=[4.1], minFocus=33.333332, stabModes=[0, 1], oisModes=[0], maxJpeg=2592x1944, maxVideo=2592x1944, hsr=0, manual=true, exposureNs=33000..21638760000, iso=50..4000, raw=true)
+Cam(id=3, back=true, focal=[1.65], minFocus=0.0, stabModes=[0, 1], oisModes=[0], maxJpeg=3280x2464, maxVideo=3280x2464, hsr=0, manual=true, exposureNs=1000..30011078000, iso=50..4000, raw=true)
+Cam(id=4, back=true, focal=[4.695], minFocus=10.0, stabModes=[0, 1], oisModes=[0], maxJpeg=3472x3472, maxVideo=3472x3472, hsr=0, manual=true, exposureNs=82000..1000000000, iso=50..3200, raw=true)
+Cam(id=5, back=true, focal=[4.695], minFocus=10.0, stabModes=[0, 1], oisModes=[0], maxJpeg=3472x3472, maxVideo=3472x3472, hsr=0, manual=true, exposureNs=82000..1000000000, iso=50..3200, raw=true)
+Cam(id=6, back=true, focal=[4.695], minFocus=10.0, stabModes=[0, 1], oisModes=[0], maxJpeg=3472x3472, maxVideo=3472x3472, hsr=0, manual=true, exposureNs=82000..1000000000, iso=50..3200, raw=true)
+Cam(id=7, back=false, focal=[3.14], minFocus=0.0, stabModes=[0, 1], oisModes=[0], maxJpeg=2592x1940, maxVideo=2592x1940, hsr=3, manual=true, exposureNs=17000..1053481000, iso=50..800, raw=true)
+
+EisNegotiator decisions:
+- decision=Decision(path=UNAVAILABLE, controlVideoStabilizationMode=0, oisMode=0, reason=user disabled EIS)
+- decision=Decision(path=UNAVAILABLE, controlVideoStabilizationMode=0, oisMode=0, reason=user disabled EIS)
+- decision=Decision(path=UNAVAILABLE, controlVideoStabilizationMode=0, oisMode=0, reason=user disabled EIS)
+- decision=Decision(path=HARDWARE_ON, controlVideoStabilizationMode=1, oisMode=0, reason=HAL advertises CONTROL_VIDEO_STABILIZATION_MODE_ON)  # 21:57:34 during VIDEO recording, pid 26795
+
+CameraCore binds (latest):
+- bound mode=PHOTO eisMode=0
+- bound mode=PHOTO eisMode=0
+- bound mode=PHOTO eisMode=0
+- bound mode=PHOTO eisMode=0

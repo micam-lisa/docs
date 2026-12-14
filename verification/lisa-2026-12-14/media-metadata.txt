@@ -1,0 +1,93 @@
+== video 18.9s take (VID_20261214_215739.mp4) sha256=fe80ddef2263babdd106bf540ac01a33e5245acb726fe4fad4970b03ed930371 ==
+codec_name=h264
+width=1280
+height=720
+avg_frame_rate=1591875/53212
+duration=18.919733
+size=28635927
+bit_rate=12108385
+
+== video 4.43s take sha256=3473fd09ee174ab0b38ac0c5c7ca97456cfa94a5215d2d4a00bfb1707c8313cb ==
+codec_name=h264
+width=1280
+height=720
+avg_frame_rate=180000/6041
+duration=4.430067
+size=7202669
+bit_rate=13006880
+
+== video 0.87s interrupted take sha256=be30f443e128fc8221c08337f7e1cbd708fc7168e279fcafd956c85d5d016729 ==
+codec_name=h264
+width=1280
+height=720
+avg_frame_rate=45000/1499
+duration=0.866044
+size=1335576
+bit_rate=12337257
+
+== still sample IMG_20261214_215455.jpg ==
+size=794201 bytes, dimensions=1920x1440 (ffprobe), EXIF APP1 present (TIFF MM, big-endian), SOI ok
+
+== DCIM/MiCamLisa listing ==
+total 84192
+-rwxrwx--- 1 u0_a402 media_rw  1529039 2026-12-14 21:58 VID_20261214_215800.mp4
+-rwxrwx--- 1 u0_a402 media_rw 28635927 2026-12-14 21:57 VID_20261214_215739.mp4
+-rwxrwx--- 1 u0_a402 media_rw   706761 2026-12-14 21:56 IMG_20261214_215646_8.jpg
+-rwxrwx--- 1 u0_a402 media_rw   786033 2026-12-14 21:56 IMG_20261214_215646_7.jpg
+-rwxrwx--- 1 u0_a402 media_rw   728065 2026-12-14 21:56 IMG_20261214_215646_6.jpg
+-rwxrwx--- 1 u0_a402 media_rw   866726 2026-12-14 21:56 IMG_20261214_215646_5.jpg
+-rwxrwx--- 1 u0_a402 media_rw   888144 2026-12-14 21:56 IMG_20261214_215646_4.jpg
+-rwxrwx--- 1 u0_a402 media_rw   863359 2026-12-14 21:56 IMG_20261214_215638_9.jpg
+-rwxrwx--- 1 u0_a402 media_rw   871694 2026-12-14 21:56 IMG_20261214_215646_3.jpg
+-rwxrwx--- 1 u0_a402 media_rw   894009 2026-12-14 21:56 IMG_20261214_215638_8.jpg
+-rwxrwx--- 1 u0_a402 media_rw   894439 2026-12-14 21:56 IMG_20261214_215646_2.jpg
+-rwxrwx--- 1 u0_a402 media_rw   871893 2026-12-14 21:56 IMG_20261214_215638_7.jpg
+-rwxrwx--- 1 u0_a402 media_rw   894924 2026-12-14 21:56 IMG_20261214_215646_1.jpg
+-rwxrwx--- 1 u0_a402 media_rw   897990 2026-12-14 21:56 IMG_20261214_215638_6.jpg
+-rwxrwx--- 1 u0_a402 media_rw   862922 2026-12-14 21:56 IMG_20261214_215646_0.jpg
+-rwxrwx--- 1 u0_a402 media_rw   845951 2026-12-14 21:56 IMG_20261214_215634_9.jpg
+-rwxrwx--- 1 u0_a402 media_rw   856056 2026-12-14 21:56 IMG_20261214_215638_5.jpg
+-rwxrwx--- 1 u0_a402 media_rw   708785 2026-12-14 21:56 IMG_20261214_215634_8.jpg
+-rwxrwx--- 1 u0_a402 media_rw   752292 2026-12-14 21:56 IMG_20261214_215638_4.jpg
+-rwxrwx--- 1 u0_a402 media_rw   759187 2026-12-14 21:56 IMG_20261214_215634_7.jpg
+-rwxrwx--- 1 u0_a402 media_rw   695592 2026-12-14 21:56 IMG_20261214_215638_3.jpg
+-rwxrwx--- 1 u0_a402 media_rw   605077 2026-12-14 21:56 IMG_20261214_215634_6.jpg
+-rwxrwx--- 1 u0_a402 media_rw   571359 2026-12-14 21:56 IMG_20261214_215631_9.jpg
+-rwxrwx--- 1 u0_a402 media_rw   552707 2026-12-14 21:56 IMG_20261214_215638_2.jpg
+-rwxrwx--- 1 u0_a402 media_rw   548995 2026-12-14 21:56 IMG_20261214_215634_5.jpg
+-rwxrwx--- 1 u0_a402 media_rw   562943 2026-12-14 21:56 IMG_20261214_215631_8.jpg
+-rwxrwx--- 1 u0_a402 media_rw   656623 2026-12-14 21:56 IMG_20261214_215638_1.jpg
+-rwxrwx--- 1 u0_a402 media_rw   707599 2026-12-14 21:56 IMG_20261214_215634_4.jpg
+-rwxrwx--- 1 u0_a402 media_rw   656883 2026-12-14 21:56 IMG_20261214_215631_7.jpg
+-rwxrwx--- 1 u0_a402 media_rw   654553 2026-12-14 21:56 IMG_20261214_215630_9.jpg
+-rwxrwx--- 1 u0_a402 media_rw   701127 2026-12-14 21:56 IMG_20261214_215638_0.jpg
+-rwxrwx--- 1 u0_a402 media_rw   718788 2026-12-14 21:56 IMG_20261214_215634_3.jpg
+-rwxrwx--- 1 u0_a402 media_rw   759940 2026-12-14 21:56 IMG_20261214_215631_6.jpg
+-rwxrwx--- 1 u0_a402 media_rw   770230 2026-12-14 21:56 IMG_20261214_215630_8.jpg
+-rwxrwx--- 1 u0_a402 media_rw   759799 2026-12-14 21:56 IMG_20261214_215634_2.jpg
+-rwxrwx--- 1 u0_a402 media_rw   771515 2026-12-14 21:56 IMG_20261214_215631_5.jpg
+-rwxrwx--- 1 u0_a402 media_rw   772615 2026-12-14 21:56 IMG_20261214_215630_7.jpg
+-rwxrwx--- 1 u0_a402 media_rw   754343 2026-12-14 21:56 IMG_20261214_215634_1.jpg
+-rwxrwx--- 1 u0_a402 media_rw   769819 2026-12-14 21:56 IMG_20261214_215631_4.jpg
+-rwxrwx--- 1 u0_a402 media_rw   773037 2026-12-14 21:56 IMG_20261214_215630_6.jpg
+-rwxrwx--- 1 u0_a402 media_rw   747655 2026-12-14 21:56 IMG_20261214_215634_0.jpg
+-rwxrwx--- 1 u0_a402 media_rw   770489 2026-12-14 21:56 IMG_20261214_215631_3.jpg
+-rwxrwx--- 1 u0_a402 media_rw   765123 2026-12-14 21:56 IMG_20261214_215630_5.jpg
+-rwxrwx--- 1 u0_a402 media_rw   761400 2026-12-14 21:56 IMG_20261214_215631_2.jpg
+-rwxrwx--- 1 u0_a402 media_rw   769709 2026-12-14 21:56 IMG_20261214_215630_4.jpg
+-rwxrwx--- 1 u0_a402 media_rw   767330 2026-12-14 21:56 IMG_20261214_215631_1.jpg
+-rwxrwx--- 1 u0_a402 media_rw   770408 2026-12-14 21:56 IMG_20261214_215630_3.jpg
+-rwxrwx--- 1 u0_a402 media_rw   764118 2026-12-14 21:56 IMG_20261214_215631_0.jpg
+-rwxrwx--- 1 u0_a402 media_rw   767564 2026-12-14 21:56 IMG_20261214_215630_2.jpg
+-rwxrwx--- 1 u0_a402 media_rw   768477 2026-12-14 21:56 IMG_20261214_215630_1.jpg
+-rwxrwx--- 1 u0_a402 media_rw   759775 2026-12-14 21:56 IMG_20261214_215630_0.jpg
+-rwxrwx--- 1 u0_a402 media_rw  7202669 2026-12-14 21:55 VID_20261214_215531.mp4
+-rwxrwx--- 1 u0_a402 media_rw  1335576 2026-12-14 21:55 VID_20261214_215524.mp4
+-rwxrwx--- 1 u0_a402 media_rw   794201 2026-12-14 21:54 IMG_20261214_215455.jpg
+-rwxrwx--- 1 u0_a402 media_rw   832299 2026-12-14 21:54 IMG_20261214_215447.jpg
+-rwxrwx--- 1 u0_a402 media_rw  1369406 2026-12-14 21:52 IMG_20261214_215223.jpg
+-rwxrwx--- 1 u0_a402 media_rw  1455409 2026-12-14 21:52 IMG_20261214_215220.jpg
+-rwxrwx--- 1 u0_a402 media_rw  1473303 2026-12-14 21:52 IMG_20261214_215219.jpg
+-rwxrwx--- 1 u0_a402 media_rw  1464358 2026-12-14 21:52 IMG_20261214_215218.jpg
+-rwxrwx--- 1 u0_a402 media_rw  1395289 2026-12-14 21:52 IMG_20261214_215217~2.jpg
+-rwxrwx--- 1 u0_a402 media_rw  1443145 2026-12-14 21:52 IMG_20261214_215217.jpg

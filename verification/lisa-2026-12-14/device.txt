@@ -1,0 +1,11 @@
+ro.product.device=lisa
+ro.product.model=2109119DG
+ro.build.version.release=17
+ro.build.version.sdk=37
+ro.build.fingerprint=Xiaomi/lisa_global/lisa:14/UKQ1.240624.001/OS2.0.8.0.UKOMIXM:user/release-keys
+ro.build.id=CP2A.260605.016
+ro.build.display.id=CP2A.260605.016
+ro.soc.model=SM7325
+ro.hardware=qcom
+adb_devices_l=List of devices attached
+46a2b8e                device usb:1-1 product:lisa_global model:2109119DG device:lisa transport_id:1
