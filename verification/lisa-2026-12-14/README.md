@@ -59,6 +59,17 @@ class); no 64 MP full-res stream is advertised through the public API
   headless; manual check: tap shutter during a mode switch — the still now
   lands after the rebind instead of dropping (log tag `CameraCore`:
   `capture queued …` / `draining queued capture …`).
+- **CI regression (2026-12-14 evening)**: all verification now also runs in
+  GitHub Actions — `camera-ui` emulator-smoke workflow (API 35 google_apis
+  x86_64 emulator: install → launch → bind → preview screencap → still via UI
+  tap → file assertion) plus `lintDebug` gates in camera-core/camera-ui.
+  Emulator results cover app-layer logic only (virtual camera); proprietary
+  HAL behaviour (EIS HW ON, OIS absent, vendor caps) remains evidenced by the
+  on-device bundle above. On-device re-verification with the queue/watchdog
+  builds is still pending a quiet handset window (concurrent manual use kept
+  aborting automated captures with `Camera is closed` rebind races — the
+  queue drain + retry + watchdog paths were exercised in logcat, with typed
+  errors surfacing instead of silent drops).
 - **Still-size path → traced, already wired** (`MainActivity.kt:266/280/303`
   picker → `CoreConfig.jpegWidth/Height` → `CameraCore` `ResolutionSelector`):
   no hardcoded size. The 1920×1440 sample was captured on the ultrawide
