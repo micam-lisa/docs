@@ -40,7 +40,9 @@ Evidence bundle: [`verification/lisa-2026-12-14/`](verification/lisa-2026-12-14/
 - HAL-class micro-structure A1: feature matrix gained **HAL Dependency Class** for all 40 rows (re-camera-app 3199e5b).
 - HAL-class micro-structure A2: on-device **regression checklist** committed (`verification/lisa-2026-12-14/regression-checklist.md`, verified APK `299a4bd5…fb00`).
 - HAL-class micro-structure A3: **VendorKeyProbe** table in device-lisa-config (59 inventory keys + 7 dumpsys-verified EIS caps; CI green).
-- HAL-class micro-structure A4: **app-layer gap list** in camera-core (4/9 App-Layer rows implemented; Documents/Filters/Barcode/Vlog gaps listed, no HAL-Private work).
+- HAL-class micro-structure A4: **app-layer gap list** in camera-core (5/9 App-Layer rows implemented after Filters; barcode/vlog/documents gaps listed, no HAL-Private work).
+- OG MiCam decompile: jadx source map + class/native inventories in re-camera-app (9af7c2d); new repo **`native-ports`** (28 lib specs, DocumentEnhance partial port, CI green).
+- Capture robustness: non-blocking bind + OPENING-race retries in camera-core (CI green, UI rebuilt c29e5389…); on-device re-verification pending device reconnect (device detached 2026-12-14 ~22:50).
 
 ## Feature status
 
