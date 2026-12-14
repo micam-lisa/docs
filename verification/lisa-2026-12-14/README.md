@@ -46,7 +46,28 @@ class); no 64 MP full-res stream is advertised through the public API
    in active manual use; stop-taps landed early. Final clean take: 18.92 s.
 3. **Rebind churn**: spinner/mode changes rebind the session (rapid
    CONNECT/DISCONNECT in dumpsys); captures issued mid-rebind can drop.
-   Noted as a UX/perf follow-up, not a verification blocker.
+   **Closed 2026-12-14** (see Follow-ups below), not a verification blocker.
+
+## Follow-ups closed 2026-12-14 (same day)
+
+- **Rebind capture-drop → closed** (`camera-core` 5beeef4, CI run 49404485386):
+  `CaptureQueue` (pure logic, JVM-tested) serialises `takePhoto` with
+  `bind()` — requests during a rebind or an in-flight capture queue FIFO and
+  drain once idle; overflow (>8 pending) rejects explicitly via `onDone(null)`
+  instead of vanishing. Public API unchanged; `camera-ui` rebuild green
+  (run 49404788678). Instrumented on-device repro of the race is not possible
+  headless; manual check: tap shutter during a mode switch — the still now
+  lands after the rebind instead of dropping (log tag `CameraCore`:
+  `capture queued …` / `draining queued capture …`).
+- **Still-size path → traced, already wired** (`MainActivity.kt:266/280/303`
+  picker → `CoreConfig.jpegWidth/Height` → `CameraCore` `ResolutionSelector`):
+  no hardcoded size. The 1920×1440 sample was captured on the ultrawide
+  selection (advertised max 3280×2464 on id=3) where CameraX resolved the
+  closest session-supported size among three concurrent use cases;
+  1920×1440 is itself an advertised size, not a fallback constant. `camera-core`
+  now additionally pre-clamps the request to advertised JPEG sizes
+  (`StillSizeSelector`, unit-tested) so the picker cannot request an
+  unadvertised size.
 
 ## Withheld artefacts
 

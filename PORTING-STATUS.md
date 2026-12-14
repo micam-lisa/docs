@@ -28,6 +28,7 @@ Evidence bundle: [`verification/lisa-2026-12-14/`](verification/lisa-2026-12-14/
   `previewSupported=1`, `1080p60fpsSupported=1`, `60fpsSupported=0`.
 - OIS: **verified absent** — advertised `[0]` only, session `[OFF]`.
 - 64MP: max advertised JPEG stream 3472×3472; full-res QCFA not public (as documented).
+- Rebind capture-drop follow-up: **closed** — `CaptureQueue` FIFO drain in `camera-core` (CI 49404485386); still-size picker traced as wired + pre-clamp added.
 
 ## Feature status
 
