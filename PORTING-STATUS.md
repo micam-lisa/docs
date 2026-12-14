@@ -37,6 +37,10 @@ Evidence bundle: [`verification/lisa-2026-12-14/`](verification/lisa-2026-12-14/
 - OIS: **verified absent** — advertised `[0]` only, session `[OFF]`.
 - 64MP: max advertised JPEG stream 3472×3472; full-res QCFA not public (as documented).
 - Rebind capture-drop follow-up: **closed** — `CaptureQueue` FIFO drain in `camera-core` (CI 49404485386); still-size picker traced as wired + pre-clamp added.
+- HAL-class micro-structure A1: feature matrix gained **HAL Dependency Class** for all 40 rows (re-camera-app 3199e5b).
+- HAL-class micro-structure A2: on-device **regression checklist** committed (`verification/lisa-2026-12-14/regression-checklist.md`, verified APK `299a4bd5…fb00`).
+- HAL-class micro-structure A3: **VendorKeyProbe** table in device-lisa-config (59 inventory keys + 7 dumpsys-verified EIS caps; CI green).
+- HAL-class micro-structure A4: **app-layer gap list** in camera-core (4/9 App-Layer rows implemented; Documents/Filters/Barcode/Vlog gaps listed, no HAL-Private work).
 
 ## Feature status
 
