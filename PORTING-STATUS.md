@@ -1,5 +1,13 @@
 # Porting status
 
+> **HAL is proprietary Qualcomm/Xiaomi; this project implements an AOSP
+> camera app on top of it, not a HAL.** `lisa` has no open-source standalone
+> camera HAL (CamX + chi-cdk binaries; all AOSP ports ship prebuilt MiuiCamera
+> + vendor blobs). No from-scratch HAL3 exists or will be attempted. Features
+> needing HAL-private paths (SuperEIS, ArcSoft, MiVi2) stay *not ported*
+> unless a software fallback exists; the feature matrix marks each row
+> HAL-private vs. app-layer.
+
 Baseline: community MiCam port for Android 17 (PixelOS `seventeen`),
 `com.android.camera` 5.1.001380.0. Full evidence:
 [`re-camera-app/docs/feature-matrix.md`](https://github.com/micam-lisa/re-camera-app/blob/main/docs/feature-matrix.md).
