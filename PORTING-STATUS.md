@@ -42,7 +42,9 @@ Evidence bundle: [`verification/lisa-2026-12-14/`](verification/lisa-2026-12-14/
 - HAL-class micro-structure A3: **VendorKeyProbe** table in device-lisa-config (59 inventory keys + 7 dumpsys-verified EIS caps; CI green).
 - HAL-class micro-structure A4: **app-layer gap list** in camera-core (5/9 App-Layer rows implemented after Filters; barcode/vlog/documents gaps listed, no HAL-Private work).
 - OG MiCam decompile: jadx source map + class/native inventories in re-camera-app (9af7c2d); new repo **`native-ports`** (28 lib specs, DocumentEnhance partial port, CI green).
-- Capture robustness: non-blocking bind + OPENING-race retries in camera-core (CI green, UI rebuilt c29e5389…); on-device re-verification pending device reconnect (device detached 2026-12-14 ~22:50).
+- Capture robustness: non-blocking bind + OPENING-race retries + watchdog in camera-core (CI green incl. lintDebug gates); on-device re-verification pending device reconnect.
+- Barcode/Doc/FPS: ML Kit live-scan mode, document-enhance toggle, AE fps-range slow-mo wiring (camera-core/camera-ui CI green).
+- Emulator smoke CI: manual-only — 3× boot timeouts on GitHub free runners (documented in workflow); push gates = build+lint+unit tests (green).
 
 ## Feature status
 
