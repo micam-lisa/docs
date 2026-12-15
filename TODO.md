@@ -30,8 +30,8 @@ community Android 17 port baseline), from `re-camera-app/docs/feature-matrix.md`
 - [x] Voice shutter (SpeechRecognizer) — 🟡 needs spoken-trigger device test 👤
 - [x] Timed burst — ✅ files landed
 - [ ] Hand-gesture shutter (ArcSoft) — 🔶 clean-room palm detector implemented; live palm test 👤
-- [x] Barcode/QR scan (ML Kit live) — 🟡 session verified; live scan 👤
-- [x] Smile trigger (face probability) — 🟡 pipeline live; live trigger 👤
+- [x] Barcode/QR scan (ML Kit live) — 🟡 session+frame-flow verified (shared analysis path with face); live decode needs a code in frame 👤
+- [x] Smile trigger (face probability) — ✅ detection verified on device (FaceTrace rect+smile flowing); smile>0.8 auto-capture armed 👤
 - [x] Beauty smoothing (face-rect blur blend) — 🟡 implemented; live framing 👤
 - [x] Wide selfie (front + beauty) — 🟡 front lens verified; wide-FOV is single front sensor on lisa
 
