@@ -86,3 +86,29 @@ Screenshots and captured media samples are **not committed** (they show the
 device owner's screen content). SHA-256 hashes are recorded in
 `screenshot-hashes.txt` / `media-metadata.txt`; full dumpsys captures were
 reduced to stabilization-relevant excerpts. No proprietary binaries included.
+
+
+## Camera2 build addendum (2026-12-15, later same device)
+
+Build: camera-ui run 49567260508, APK SHA-256 `a95bab34…30cb5` — direct
+Camera2 backend (CameraX dropped) driven entirely over adb
+(`scripts/adb-control.sh` + `Camera2TestActivity` harness, no touch input):
+
+- Harness: `BIND eis1=PASS → STILL eis1=PASS (526,885 B) → VIDEO pass=true
+  (486,820 B) → REBIND eis0=PASS → STILL eis0=PASS (513,904 B) → SEQUENCE DONE`
+- Adb-command still: `IMG_20261215_144451.jpg` 2,564,434 B, 3472×3472
+  (picker size honoured via advertised-size clamp).
+- Adb-command video: `VID_20261215_144958.mp4` 5,285,326 B, H.264
+  1920×1440 @ ~29.8 fps + AAC, 6.61 s, recorded with negotiator state
+  `HARDWARE_ON` (logcat `EisEngine: decision=…HARDWARE_ON…`).
+- Media SHA-256: video `c6fbe15d75a706a2…` (5,285,326 B), still
+  `41e78b887d9b59a5…` (2,564,434 B) — files withheld like before
+  (possible owner screen content); sizes/dimensions above are ffprobe facts.
+
+Bugs found & fixed en route (all CI-green): capture requests missing
+Surface targets; recorder size leaking the 3472² still picker (capped
+≤1920 box); MediaRecorder prepare crash containment + saver guards;
+CalledFromWrongThread on bind-ready UI updates; lens classify threshold
+(wide 10.0 diopters misread as macro, roles now [WIDE, FRONT, MACRO,
+ULTRAWIDE]); session configure failures resolved via legacy session API +
+logical-camera candidates + preview/stream size discipline.

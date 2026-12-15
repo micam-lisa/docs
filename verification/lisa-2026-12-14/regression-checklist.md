@@ -33,6 +33,24 @@ SHA-256 `299a4bd579ae38dec0a26ed7d2e30b2f36837766b98d4606418498396ee2fb00`.
 8. **HAL probe sanity** — `CaptureProbe` lists 8 cameras; wide id stabModes
    `[0, 1]`, manual sensor advertised.
 
+## Preferred trigger (no touch input)
+
+```bash
+scripts/adb-control.sh status
+scripts/adb-control.sh eis on
+scripts/adb-control.sh capture
+scripts/adb-control.sh mode VIDEO
+scripts/adb-control.sh video   # start; again to stop
+adb logcat -d -s AdbControl CameraCore EisEngine Camera2Test
+```
+
+Or the tap-free harness (bind→still→video→rebind→still, PASS/FAIL lines):
+
+```bash
+adb shell am start -n org.micam.lisa.camera/.Camera2TestActivity
+adb logcat -s Camera2Test
+```
+
 ## Evidence to attach per run
 
 `scripts/capture-logcat.sh` output (dumpsys + logcat), `ffprobe` text for the
