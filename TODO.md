@@ -29,7 +29,7 @@ community Android 17 port baseline), from `re-camera-app/docs/feature-matrix.md`
 - [x] Watermark burn-in — ✅
 - [x] Voice shutter (SpeechRecognizer) — 🟡 needs spoken-trigger device test 👤
 - [x] Timed burst — ✅ files landed
-- [ ] Hand-gesture shutter (ArcSoft) — 🔶 clean-room palm detector implemented; live palm test 👤
+- [x] Hand-gesture shutter (ArcSoft) — ✅ clean-room palm detector verified live on device (palm rects streaming + trigger captures, 2026-12-15)
 - [x] Barcode/QR scan (ML Kit live) — 🟡 session+frame-flow verified (shared analysis path with face); live decode needs a code in frame 👤
 - [x] Smile trigger (face probability) — ✅ detection verified on device (FaceTrace rect+smile flowing); smile>0.8 auto-capture armed 👤
 - [x] Beauty smoothing (face-rect blur blend) — 🟡 implemented; live framing 👤
@@ -61,6 +61,7 @@ community Android 17 port baseline), from `re-camera-app/docs/feature-matrix.md`
 ## Platform / compliance
 - [x] Lens switch / torch / zoom / front-back — ✅
 - [x] Face-unlock session — N/A (system surface)
+- [x] Native kernels optimized (sliding-window blur, bilinear warp) + cropAndEnhance/centerSquare/finger-count remakes — ✅ CI + JNI on-device
 - [x] Native libs clean-room remake (micam-native: blur/document/colorfix/watermark/LOP/hand/YUV) — ✅ JNI on-device PASS
 - [x] 16 KB alignment (all 64-bit libs verified 0x4000 from CI artifacts) — ✅
 - [x] Verbose logging (V/ lines, adb-toggleable) — ✅
