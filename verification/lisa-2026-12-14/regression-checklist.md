@@ -56,3 +56,20 @@ adb logcat -s Camera2Test
 `scripts/capture-logcat.sh` output (dumpsys + logcat), `ffprobe` text for the
 video, `ls -l DCIM/MiCamLisa`, and the EisEngine decision line. Any failure:
 record it as-is (do not flip matrix rows); note the failing step number.
+
+
+## Results log via tap-free adb control (2026-12-15)
+
+Verified with build `a95bab34…`/`6af4fa2a…`/`49581120936` lineage and harness
+`Camera2TestActivity` (JNI probe PASS on `49581084889` successor build):
+
+- [x] 1 No launch crash (bind prepares, pid stable)
+- [x] 2 Preview renders (screenshots on device)
+- [x] 3 Still capture (3472×3472 + night/HDR/clone/pano/doc files landed)
+- [x] 4 Video ≥5 s (H.264+AAC, 6.6 s and 18.9 s takes; timelapse mux mp4)
+- [x] 5 EIS HARDWARE_ON (decision + session `[ON]`); SW fallback forced-verify PASS
+- [x] 6 OIS absent (advertised `[0]`)
+- [x] 7 Rebind queue (queued→drained→landed under concurrent taps; deferred binds)
+- [x] 8 HAL probe sanity (8 cameras, roles [WIDE, FRONT, MACRO, ULTRAWIDE])
+- [ ] Live QR scan / smile capture / beauty framing — owner-front tests pending
+      (analyzer sessions harness-verified; subjects required)
