@@ -64,7 +64,7 @@ community Android 17 port baseline), from `re-camera-app/docs/feature-matrix.md`
 - [x] Native kernels optimized (sliding-window blur, bilinear warp) + cropAndEnhance/centerSquare/finger-count remakes — ✅ CI + JNI on-device
 - [x] Native libs clean-room remake (micam-native: blur/document/colorfix/watermark/LOP/hand/YUV) — ✅ JNI on-device PASS
 - [x] 16 KB alignment (all 64-bit libs verified 0x4000 from CI artifacts) — ✅
-- [x] Verbose logging (V/ lines, adb-toggleable) — ✅
+- [x] Verbose logging to logcat (V/ lines across CameraCore/UI/EIS/PostProcess/analyzers, adb `cmd verbose` toggle, mirrored to eis-engine) — ✅ `adb logcat -s CameraCore:V EisEngine:V AdbControl:V MiCamLisa:V VerboseLog:V …` or `scripts/adb-control.sh logs`
 - [x] Adb control surface (no touch needed) + tap-free harness — ✅
 - [ ] Live subject tests: QR scan, smile capture, beauty framing, gesture palm, TrackFocus — 👤 owner-front
 - [ ] Emulator-smoke CI green — ⛔ runner boot timeouts ×4 (manual-only documented)
