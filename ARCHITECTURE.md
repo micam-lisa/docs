@@ -8,7 +8,7 @@
 > blobs (`proprietary-files.txt`); there is no community/AOSP-tree HAL3 for
 > this device, and none will be written here. `micam-lisa` scope is strict:
 > an AOSP-compatible camera **app** calling that proprietary HAL via
-> Camera2/CameraX, reimplementing stock MiCam features at the app/framework
+> Camera2, reimplementing stock MiCam features at the app/framework
 > layer. Features requiring HAL-private paths (SuperEIS, ArcSoft algorithms,
 > MiVi2 pipeline) remain **not ported** unless a software fallback exists —
 > the feature matrix in `re-camera-app` marks every row accordingly
@@ -54,5 +54,5 @@ Design rules:
    locally and gitignored everywhere.
 5. **App-layer only.** Nothing in this project implements, replaces, or
    claims to implement a camera HAL. All hardware access goes through the
-   stock proprietary CamX/chi-cdk HAL via public Camera2/CameraX APIs;
+   stock proprietary CamX/chi-cdk HAL via public Camera2 APIs;
    HAL-private capabilities are negotiated/fallen-back, never emulated.

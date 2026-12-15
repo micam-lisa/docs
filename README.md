@@ -3,7 +3,7 @@
 Cross-repo documentation for the MiCam Lisa project: an AOSP camera app for
 Xiaomi 11 Lite 5G NE (`lisa`, SM7325) on Android 17, reimplementing the
 features of the **community MiCam port for Android 17** (PixelOS `seventeen`
-device/vendor trees) with public CameraX/Camera2 APIs.
+device/vendor trees) with public Camera2 APIs.
 
 | Doc | Contents |
 |---|---|

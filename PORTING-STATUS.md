@@ -54,7 +54,7 @@ Evidence bundle: [`verification/lisa-2026-12-14/`](verification/lisa-2026-12-14/
 | Area | Status |
 |---|---|
 | Feature matrix + EIS/OIS RE | Done (re-camera-app) |
-| Photo / Video capture (CameraX) | **Verified on device** 2026-12-14 (JPEG stills + 18.9 s H.264 720p) |
+| Photo / Video capture | **Verified on device** (CameraX build 2026-12-14; Camera2 build re-verified 2026-12-15, 3472² still + H.264 videos) |
 | Standard HW EIS negotiation | **Verified on device**: HARDWARE_ON, session `[ON]` |
 | Software gyro EIS fallback + CSV log | Implemented + unit-tested; preview compensation only |
 | SuperEIS / SuperEIS Pro | **Not ported** — CamX-private session op mode; fallback documented |
