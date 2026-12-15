@@ -71,3 +71,4 @@ Evidence bundle: [`verification/lisa-2026-12-14/`](verification/lisa-2026-12-14/
 - micam-native repo (2026-12-15): clean-room C++ kernels + JNI for watermark/blur/document/colorfix reversed from stock exports; **JNI verified on device** (harness boxBlur PASS, nativeAvailable=true); no Xiaomi binaries committed anywhere (verified).
 - 16 KB alignment (2026-12-15): all 64-bit libs in the app APK verified LOAD-align 0x4000 from CI artifacts (micam-native max-page-size=16384 + packaging alignment).
 - Native remake completion (2026-12-15): micam-native gains YUV watermark, LUT/mix blur, doc scan+warp, hand detector (C++ + Kotlin mirrors, JNI-verified on device for blur); gesture trigger wired in camera-core/ui.
+- camera2x OSS library (2026-12-15): CameraX-style provider/selector/use-cases over direct Camera2, CI green; TrackFocus AF regions remade in camera-core.
