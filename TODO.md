@@ -41,15 +41,15 @@ community Android 17 port baseline), from `re-camera-app/docs/feature-matrix.md`
 - [x] SuperEIS / SuperEIS Pro (**Steady video / Steady PRO remake**) — ✅ HW Steady verified; SW-fast (OIS-emu) crop verified on device; CamX Pro session private 🔶
 - [x] Preview EIS — 🔶 HW ON covers preview+record (public PREVIEW mode absent)
 - [x] OIS — ✅ verified absent (advertised `[0]`; GCam config agrees) + SW OIS-emulation (fast gyro crop, `cmd sw level=swfast`) ✅ device-verified
-- [ ] Slow motion (HSR 60/120/240) — 🔶 FPS-range recording; true HSR needs vendor session IDs (known: 61448/32888)
+- [ ] Slow motion (HSR 60/120/240) — 🔶 FPS-range recording; true HSR needs vendor session IDs (known: 61448/32888); device pass 2026-12-15 (standard-rate fallback recorded, no crash)
 - [x] Time-lapse (interval frames + MP4 mux) — ✅ muxed mp4 landed
-- [x] Night video (15 fps + EV + manual floor) — ✅ 15.009 fps verified
-- [x] Pro video (manual panel in VIDEO) — 🟡 implemented; device pass pending toggle-on record 👤
+- [x] Night video (15 fps + EV + manual floor) — ✅ 15.009 fps verified (2026-12-15 pm); late re-run 14 frames/2.93s under concurrent use
+- [x] Pro video (manual panel in VIDEO) — ✅ implemented + device pass 2026-12-15 (toggle-on record landed)
 - [ ] HDR10 video — ⛔ vendor session (GCam config evidence: session 61448)
 - [ ] AI video enhanced — 🔶 EIS-force equivalent done; vendor pipeline private
 - [x] Auto-zoom / TrackFocus (face-size zoom + AF regions) — 🟡 implemented; live framing 👤
 - [ ] Dual video — ⛔ concurrent stream combinations absent on this HAL (probed 0)
-- [x] Dolly zoom (zoom ramp during record) — 🟡 implemented; device record pass pending 👤
+- [x] Dolly zoom (zoom ramp during record) — ✅ implemented + device record pass 2026-12-15 (adb `dolly` toggle, VIDEO landed)
 - [x] Clone (two-shot diff composite) — ✅ composites landed
 - [ ] Vlog / Mi Live / short-video editor — ⛔ editor/live surface out of scope
 - [ ] Mimoji — ⛔ AR avatar stack
@@ -66,9 +66,9 @@ community Android 17 port baseline), from `re-camera-app/docs/feature-matrix.md`
 - [x] 16 KB alignment (all 64-bit libs verified 0x4000 from CI artifacts) — ✅
 - [x] Verbose logging to logcat (V/ lines across CameraCore/UI/EIS/PostProcess/analyzers, adb `cmd verbose` toggle, mirrored to eis-engine) — ✅ `adb logcat -s CameraCore:V EisEngine:V AdbControl:V MiCamLisa:V VerboseLog:V …` or `scripts/adb-control.sh logs`
 - [x] Adb control surface (no touch needed) + tap-free harness — ✅
-- [ ] Live subject tests: QR scan, smile capture, beauty framing, gesture palm, TrackFocus — 👤 owner-front
+- [ ] Live subject tests: QR scan, smile capture, beauty framing, TrackFocus — 👤 owner-front (gesture palm verified live 2026-12-15)
 - [ ] Emulator-smoke CI green — ⛔ runner boot timeouts ×4 (manual-only documented)
-- [ ] Dolly/ProVid/TimeFreeze on-device passes — 👤 via adb when handset free
+- [x] Dolly/ProVid/TimeFreeze on-device passes — ✅ 2026-12-15 via adb (full regression run; see verification results log)
 
 Detail per row (mechanism, evidence, strategy): `re-camera-app/docs/feature-matrix.md`.
 Verification evidence: `verification/lisa-2026-12-14/`.

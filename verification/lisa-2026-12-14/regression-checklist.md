@@ -73,3 +73,44 @@ Verified with build `a95bab34…`/`6af4fa2a…`/`49581120936` lineage and harnes
 - [x] 8 HAL probe sanity (8 cameras, roles [WIDE, FRONT, MACRO, ULTRAWIDE])
 - [ ] Live QR scan / smile capture / beauty framing — owner-front tests pending
       (analyzer sessions harness-verified; subjects required)
+
+## Results log — full adb regression (2026-12-15 23:11–23:21)
+
+Builds: `camera-core 9b5a9bc` (run 49666958518), `camera-ui f3da835`
+(run 49670267693, includes `b5c1cf7` UI deck fix). Method: tap-free adb
+commands only; verified by `V/` logcat signatures + files landed in
+`DCIM/MiCamLisa`. Zero `FATAL EXCEPTION` across the whole run; app pid
+stable. Note: the handset was in active manual use during the run —
+extra stills/filters/toggles from physical taps interleaved with the
+scripted steps (all exercised the same code paths and landed files);
+verification is therefore signature-based, not sequence-exclusive.
+
+- [x] 1 No launch crash (pid stable ≥10 min incl. all mode switches)
+- [x] 2 Preview renders (screenshots before/after UI fix compared)
+- [x] 3 Stills: back WIDE 3472×3472 (2.86 MB), front cam=1 (0.69 MB);
+      filters MONO/SEPIA/VIVID/COOL/WARM/GLOW each landed a file
+      (`op=colorFix-native ok=true`); watermark burn (`watermark=true`)
+- [x] 4 Video: H.264 1920×1440 + AAC (ffprobe); slow-mo mode recorded
+      standard-rate fallback file (true HSR HAL-private)
+- [x] 5 EIS: `HARDWARE_ON` decision seen; `cmd sw level=sw` →
+      `SOFTWARE_FALLBACK` + gyro CSV growing in `files/eis_logs/`;
+      `swfast` + `hw` restore clean
+- [x] 6 OIS absent: probe dumps `oisModes=[0]` ×8 cameras
+- [x] 7 Rebind queue: `draining queued capture` seen (HEIC capture
+      draining after toggle rebind landed as JPEG fallback `.jpg`)
+- [x] 8 HAL probe: 8 cameras, roles [WIDE, FRONT, MACRO, ULTRAWIDE]
+- [x] Modes: NIGHT (`op=averageStack ok=true frames=12` → `_night.jpg`),
+      PORTRAIT (`op=portraitBlur ok=true`), DOC Enhance
+      (`op=document-native ok=true`), SUPERMOON (10× preset log),
+      PANORAMA (`PANO_…_stitched.jpg`), CLONE (`op=clone` composite),
+      TIMEFREEZE (clip + `_freeze.jpg`), TIMELAPSE (`mux done ok=true`,
+      mp4 in DCIM), BARCODE mode binds clean, PRO still lands
+- [x] Toggles via adb: torch (`buildRequest torch=true`), HDR
+      (3 brackets + `op=hdrMerge ok=true`), Motion (still + MOTION clip),
+      HEIC fallback, dolly record, ProVid toggle record, Ambilight
+      record, AI-video record, NightVid record (14 frames/2.93s this
+      run; 15.009fps verified earlier), teleprompter on/off, gesture
+      analysis session (no palm in frame — expected), smile/beauty/
+      autozoom sessions bind clean (no subject)
+- [ ] Live QR scan / smile capture / beauty framing / TrackFocus —
+      still 👤 owner-front (subjects required)
