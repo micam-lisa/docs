@@ -69,3 +69,4 @@ Evidence bundle: [`verification/lisa-2026-12-14/`](verification/lisa-2026-12-14/
 | On-device verification | **Done 2026-12-14** — see bundle above |
 - SuperMoon (10x preset) + FilmDream glow ported (matrix rows 41-42); TimeFreeze covered by burst machinery, Faker unknown/not ported (rows 43-44).
 - micam-native repo (2026-12-15): clean-room C++ kernels + JNI for watermark/blur/document/colorfix reversed from stock exports; **JNI verified on device** (harness boxBlur PASS, nativeAvailable=true); no Xiaomi binaries committed anywhere (verified).
+- 16 KB alignment (2026-12-15): all 64-bit libs in the app APK verified LOAD-align 0x4000 from CI artifacts (micam-native max-page-size=16384 + packaging alignment).
