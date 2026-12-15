@@ -155,3 +155,15 @@ Verbose logging (`V/` lines) confirmed in logcat during all of the above.
 - Concurrent-stream probe: `availableConcurrentStreamCombinations` absent
   (count 0) on all 8 cameras → concurrent dual-video sessions are not
   advertised by this HAL build; dual-video stays not-ported (documented).
+
+
+## Alignment + focus addendum (2026-12-15, later)
+
+- Translational frame alignment (`ShiftAlign`, integer-shift SSD search)
+  wired into night-stack and HDR merges; 12-frame aligned night stack
+  merged + published (`*_night.jpg`) on device.
+- PRO manual focus slider (diopters, 0 = AF) in the Night/Pro panel.
+- Still pending owner-in-front tests: barcode live scan (point at a QR
+  code), smile trigger, beauty smoothing, auto-zoom framing — all
+  compile/unit-verified, analyzer pipelines identical in shape to the
+  verified barcode/face plumbing.
