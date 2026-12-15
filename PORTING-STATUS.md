@@ -67,4 +67,5 @@ Evidence bundle: [`verification/lisa-2026-12-14/`](verification/lisa-2026-12-14/
 | Documents correction, filters, beauty, hand-gesture, Mimoji, dual-video, dolly-zoom, clone, HDR10 video, AI-video | **Not ported** (proprietary/HAL-private; rationale per matrix row) |
 | AOSP ROM priv-app integration | Documented path in camera-ui README; standalone APK is primary |
 | On-device verification | **Done 2026-12-14** — see bundle above |
+- SuperMoon (10x preset) + FilmDream glow ported (matrix rows 41-42); TimeFreeze covered by burst machinery, Faker unknown/not ported (rows 43-44).
 - micam-native repo (2026-12-15): clean-room C++ kernels + JNI for watermark/blur/document/colorfix reversed from stock exports; **JNI verified on device** (harness boxBlur PASS, nativeAvailable=true); no Xiaomi binaries committed anywhere (verified).
