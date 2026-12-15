@@ -7,7 +7,7 @@
 | `re-camera-app` | docs/scripts | — (analysis only) | humans; matrix drives all code |
 | `device-lisa-config` | Android library `:lisaconfig` | androidx core/annotation | `camera-ui` |
 | `eis-engine` | Android library `:eis` | androidx core/annotation | `camera-ui` |
-| `camera-core` | Android library `:core` | CameraX 1.4.2, lifecycle, core-ktx | `camera-ui` |
+| `camera-core` | Android library `:core` | direct Camera2 (framework), core-ktx, ML Kit barcode/face | `camera-ui` |
 | `camera-ui` | Android app `:app` | all three libraries | end users / ROMs |
 | `docs` | docs | — | humans |
 | `.github` | org config | — | GitHub UX/CI templates |

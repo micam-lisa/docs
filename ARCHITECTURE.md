@@ -24,14 +24,14 @@
         ▼                  ▼                      ▼
 ┌───────────────┐  ┌───────────────┐  ┌───────────────────────┐
 │ camera-core   │  │ eis-engine    │  │ device-lisa-config    │
-│ CameraX bind, │  │ EisNegotiator │  │ LisaCameraConfig:     │
+│ Camera2 bind, │  │ EisNegotiator │  │ LisaCameraConfig:     │
 │ CaptureProbe, │◄─┤ SW gyro EIS,  │  │ lens roles, sensors,  │
 │ PostProcess   │  │ EisMath tests │  │ expect. flags/defaults│
 └───────┬───────┘  └───────────────┘  └───────────────────────┘
         │  CameraCharacteristics (runtime probe, authoritative)
         ▼
 ┌──────────────────────────────────────────────────────────────┐
-│ lisa HAL (QTI CamX via vendor) behind Camera2/CameraX APIs   │
+│ lisa HAL (QTI CamX via vendor) behind direct Camera2 APIs   │
 │ CONTROL_VIDEO_STABILIZATION_MODE / MANUAL_SENSOR / HSR …     │
 └──────────────────────────────────────────────────────────────┘
         ▲ evidence only (never a runtime dependency)
