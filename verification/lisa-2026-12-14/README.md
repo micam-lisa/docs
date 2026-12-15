@@ -132,3 +132,14 @@ Camera2 backend). Verified entirely via adb commands (no touch input):
   retries); wrong-thread bind-ready UI updates.
 - HEIC: public HEIC sizes empty on AOSP here (vendor scaler configs exist
   in the HAL dump) — toggle falls back to JPEG with honest `.jpg` naming.
+
+
+## MiCam-specifics batch (2026-12-15, later; build 49582954216)
+
+Verified via adb commands (no touch), all on the Camera2 backend:
+motion still+clip, teleprompter toggle, HEIC→JPEG honest fallback
+(.jpg naming), night merged stack (`*_night.jpg`, streaming merge),
+HDR bracket (`*_hdr.jpg`), clone composite (`*_clone.jpg`), panorama
+(`*_stitched.jpg`), timelapse frames (TL_*.jpg), document capture
+(Doc=Binary warp path), ambilight-pulse video (4.8 MB mp4).
+Verbose logging (`V/` lines) confirmed in logcat during all of the above.

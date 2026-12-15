@@ -47,7 +47,7 @@ Evidence bundle: [`verification/lisa-2026-12-14/`](verification/lisa-2026-12-14/
 - Emulator smoke CI: manual-only — 3× boot timeouts on GitHub free runners (documented in workflow); push gates = build+lint+unit tests (green).
 - HAL-gap remake batch (2026-12-15): night MFNR-lite stack, HDR EV-bracket merge, document perspective warp, face smile/beauty/auto-zoom, dolly ramp, clone composite — all app-layer, unit-tested, CI green. Still HAL-private/not-ported: SuperEIS execution, HDR10, AI-video, dual-video, Mimoji, Ambilight, ASD, vlog editor, ArcSoft gesture.
 - GCam cross-check (2026-12-15): BSG 9.6 lisa configs confirm EIS-on/OIS-off/1080p30/RAW; AWB+burst(15/12)+slow-mo session IDs extracted to `GcamTunedParams` + analysis doc (re-camera-app 882cd29).
-- Camera2 rewrite (2026-12-15): camera-core migrated CameraX→direct Camera2; legacy session API + preview cap + StreamUseCase + candidate fallback. **Verified on device via adb control + harness** (still 3472², video H.264 1920×1440+AAC 6.6 s, EIS HARDWARE_ON) — see verification addendum.
+- Camera2 rewrite (2026-12-15): direct Camera2 backend **verified on device via adb control** (still/video/EIS/motion/clone/pano/timelapse/night-merged/HDR/doc/ambilight all exercised; verbose logging on by default). Remaining HAL-private: SuperEIS/HDR10/dual/Mimoji execution (documented).
 
 ## Feature status
 
