@@ -46,6 +46,7 @@ Evidence bundle: [`verification/lisa-2026-12-14/`](verification/lisa-2026-12-14/
 - Barcode/Doc/FPS: ML Kit live-scan mode, document-enhance toggle, AE fps-range slow-mo wiring (camera-core/camera-ui CI green).
 - Emulator smoke CI: manual-only — 3× boot timeouts on GitHub free runners (documented in workflow); push gates = build+lint+unit tests (green).
 - HAL-gap remake batch (2026-12-15): night MFNR-lite stack, HDR EV-bracket merge, document perspective warp, face smile/beauty/auto-zoom, dolly ramp, clone composite — all app-layer, unit-tested, CI green. Still HAL-private/not-ported: SuperEIS execution, HDR10, AI-video, dual-video, Mimoji, Ambilight, ASD, vlog editor, ArcSoft gesture.
+- GCam cross-check (2026-12-15): BSG 9.6 lisa configs confirm EIS-on/OIS-off/1080p30/RAW; AWB+burst(15/12)+slow-mo session IDs extracted to `GcamTunedParams` + analysis doc (re-camera-app 882cd29).
 
 ## Feature status
 
