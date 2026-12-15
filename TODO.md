@@ -38,9 +38,9 @@ community Android 17 port baseline), from `re-camera-app/docs/feature-matrix.md`
 ## Video
 - [x] Video recording (H.264+AAC) — ✅
 - [x] Video EIS standard (HARDWARE_ON) — ✅ session `[ON]` in dumpsys
-- [ ] SuperEIS / SuperEIS Pro — 🔶 SW gyro fallback verified (preview transform + recorded-stream crop + CSV); CamX session modes private
+- [x] SuperEIS / SuperEIS Pro (**Steady video / Steady PRO remake**) — ✅ HW Steady verified; SW-fast (OIS-emu) crop verified on device; CamX Pro session private 🔶
 - [x] Preview EIS — 🔶 HW ON covers preview+record (public PREVIEW mode absent)
-- [x] OIS — ✅ verified absent (advertised `[0]`; GCam config agrees)
+- [x] OIS — ✅ verified absent (advertised `[0]`; GCam config agrees) + SW OIS-emulation (fast gyro crop, `cmd sw level=swfast`) ✅ device-verified
 - [ ] Slow motion (HSR 60/120/240) — 🔶 FPS-range recording; true HSR needs vendor session IDs (known: 61448/32888)
 - [x] Time-lapse (interval frames + MP4 mux) — ✅ muxed mp4 landed
 - [x] Night video (15 fps + EV + manual floor) — ✅ 15.009 fps verified
