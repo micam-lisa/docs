@@ -1,0 +1,28 @@
+HAL dump summary (adb root, 2026-12-15, device 46a2b8e)
+Full dumpsys media.camera SHA-256: bcb32669df85b273b570f158769c7aa3a6ca26fe95459cd154163aec774dc4d8 (986787 bytes, withheld verbatim; extracted facts below)
+
+Provider: android.hardware.camera.provider@2.4-service_64 (running), cameraserver running.
+Devices (HAL legacy ids): 0=physical BACK, 1=physical FRONT, 2=physical BACK, 3=physical BACK,
+4=logical BACK physicalIds=[3,0] zoomRange 0.6-10, 5=logical BACK physicalIds=[3,0] zoomRange 0.6-10,
+6=logical BACK physicalIds=[0,3,2] logicalType=7 zoomRange 0.6-10,
+7=logical FRONT logicalType=7 zoomRange 1-10.
+Public CameraManager ids map 0->0, 1->1, 2->7 (framework-exposed subset).
+Module props: back_main=s5kgw3; back_ultra=imx355; front_main=s5k3t2; back_macro2x=s5k5e9.
+
+Stabilization: availableVideoStabilizationModes=[0,1] on all devices (no PREVIEW=2 publicly);
+vendor caps previewSupported=1, 1080p60fpsSupported=1, 60fpsSupported=0 (dumpsys);
+quality=[5,30,6,30,8,30] matches camxoverridesettings vsquality=5@30|6@30|8@30.
+eisoverridesettings.txt: EISLDCGridEnabled=1, EISv2/v3OperationMode=0.
+camxoverridesettings.txt key facts: iseispreviewSupported=TRUE,
+is1080p60fpseisSupported=TRUE, isVideoBeautyEISSupported=TRUE,
+isPhyicalMultiCameraSupported=TRUE, isSATBasedDecision=TRUE,
+videoSATSupportedRange=0x03, MfnrDynamicFrameEnable=1, maxDigitalZoom=10.0,
+satZoomButton=0.6:1:2:5:10|0.6:1:2:5:6, multiCameraLogicalXMLFile=lisa.xml.
+
+HEIC: android.heic.availableHeicStreamConfigurations is EMPTY on all devices;
+xiaomi.scaler.availableHeicStreamConfigurations has 1080-1464 entries per device
+(vendor scaler path, not exposed via public getOutputSizes(HEIC) on AOSP) ->
+our HEIC toggle correctly falls back to JPEG (renamed honestly).
+
+Sensor props: persist.vendor.camera.mi.module.info=back_main=s5kgw3;back_ultra=imx355;
+infoext=front_main=s5k3t2;back_macro2x=s5k5e9; disable_zsl_mode=true.

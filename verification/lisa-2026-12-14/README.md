@@ -112,3 +112,23 @@ CalledFromWrongThread on bind-ready UI updates; lens classify threshold
 (wide 10.0 diopters misread as macro, roles now [WIDE, FRONT, MACRO,
 ULTRAWIDE]); session configure failures resolved via legacy session API +
 logical-camera candidates + preview/stream size discipline.
+
+
+## Camera2 session-fix addendum (2026-12-15, later)
+
+Build: camera-ui run 49578294159, APK SHA-256 `6af4fa2a…10f98` (direct
+Camera2 backend). Verified entirely via adb commands (no touch input):
+
+- Still: `IMG_20261215_154153.jpg` (2,525,896 B) via `cmd capture`.
+- Video: `VID_20261215_154213.mp4` (3,804,739 B) via `cmd mode VIDEO` +
+  `cmd video` toggles; `prepared session mode=VIDEO cam=4` +
+  `recording -> …` in logcat.
+- Root causes fixed after the earlier Camera2 failures: missing
+  `addTarget` on capture requests; recorder inheriting the 3472² still
+  size (capped ≤1920 box, lens-aware ≤1280 on UW/macro); preview clamped
+  up to multi-MP sizes (now largest ≤1920 box); physical-alias camera ids
+  rejecting sessions (logical-first candidates [4,6,0]); binds aborting
+  in-flight stills (binds now deferred until captures drain, watchdog
+  retries); wrong-thread bind-ready UI updates.
+- HEIC: public HEIC sizes empty on AOSP here (vendor scaler configs exist
+  in the HAL dump) — toggle falls back to JPEG with honest `.jpg` naming.
