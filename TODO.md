@@ -1,0 +1,73 @@
+# MiCam feature todo — full remake checklist
+
+Every feature of the original MiCam (`com.android.camera` 5.1.001380.0,
+community Android 17 port baseline), from `re-camera-app/docs/feature-matrix.md`
+(44 rows) + decompiled module inventory. Status key:
+✅ done+device-verified · 🟡 implemented (CI/unit-verified, device or quality delta) ·
+🔶 partial equivalent · ⛔ blocked (HAL-private, evidence-based) · 👤 owner-front test pending.
+
+## Capture core
+- [x] Photo capture (JPEG, HAL auto) — ✅
+- [ ] 64MP ultra-pixel (QCFA) — 🔶 max advertised stream 3472×3472 verified; QCFA remosaic is CamX-private
+- [x] Portrait rear (software background blur) — 🟡
+- [x] Portrait front (software background blur) — 🟡
+- [x] Super Night (MFNR-lite 12-frame aligned stack) — ✅ merged file landed
+- [x] Pro/manual photo (ISO/shutter/focus) — ✅ capture landed; focus slider CI-only
+- [x] Panorama (4-frame naive stitch) — ✅ stitched file landed
+- [x] Documents (quad warp + enhance) — 🟡 warp path landed; quality approx vs proprietary lib
+- [x] Long exposure (manual exposure time) — ✅ via Night/Pro
+- [x] Macro lens switch (telemacro physical) — ✅
+- [x] HDR photo (EV bracket merge) — ✅ merged file landed
+- [ ] AI scene detection (ASD) — ⛔ vendor service; auto AE/AF only
+- **SuperMoon** (10× zoom preset, FAKE_SAT-equivalent) — ✅ capture landed
+- **TimeFreeze** (record → freeze-frame extract) — 🟡 implemented; device verify pending
+- **Faker** (filter-host shell module) — ⛔ purpose not established; not a distinct mode
+
+## Stills extras (all app-layer)
+- [x] Filters/colour styles (Mono/Sepia/Vivid/Cool/Warm) — ✅
+- [x] Film Dream glow (screen-blend blur) — ✅ capture landed; live *video* filter session remains vendor-private 🔶
+- [x] Watermark burn-in — ✅
+- [x] Voice shutter (SpeechRecognizer) — 🟡 needs spoken-trigger device test 👤
+- [x] Timed burst — ✅ files landed
+- [ ] Hand-gesture shutter (ArcSoft) — 🔶 clean-room palm detector implemented; live palm test 👤
+- [x] Barcode/QR scan (ML Kit live) — 🟡 session verified; live scan 👤
+- [x] Smile trigger (face probability) — 🟡 pipeline live; live trigger 👤
+- [x] Beauty smoothing (face-rect blur blend) — 🟡 implemented; live framing 👤
+- [x] Wide selfie (front + beauty) — 🟡 front lens verified; wide-FOV is single front sensor on lisa
+
+## Video
+- [x] Video recording (H.264+AAC) — ✅
+- [x] Video EIS standard (HARDWARE_ON) — ✅ session `[ON]` in dumpsys
+- [ ] SuperEIS / SuperEIS Pro — 🔶 SW gyro fallback verified (preview transform + recorded-stream crop + CSV); CamX session modes private
+- [x] Preview EIS — 🔶 HW ON covers preview+record (public PREVIEW mode absent)
+- [x] OIS — ✅ verified absent (advertised `[0]`; GCam config agrees)
+- [ ] Slow motion (HSR 60/120/240) — 🔶 FPS-range recording; true HSR needs vendor session IDs (known: 61448/32888)
+- [x] Time-lapse (interval frames + MP4 mux) — ✅ muxed mp4 landed
+- [x] Night video (15 fps + EV + manual floor) — ✅ 15.009 fps verified
+- [x] Pro video (manual panel in VIDEO) — 🟡 implemented; device pass pending toggle-on record 👤
+- [ ] HDR10 video — ⛔ vendor session (GCam config evidence: session 61448)
+- [ ] AI video enhanced — 🔶 EIS-force equivalent done; vendor pipeline private
+- [x] Auto-zoom / TrackFocus (face-size zoom + AF regions) — 🟡 implemented; live framing 👤
+- [ ] Dual video — ⛔ concurrent stream combinations absent on this HAL (probed 0)
+- [x] Dolly zoom (zoom ramp during record) — 🟡 implemented; device record pass pending 👤
+- [x] Clone (two-shot diff composite) — ✅ composites landed
+- [ ] Vlog / Mi Live / short-video editor — ⛔ editor/live surface out of scope
+- [ ] Mimoji — ⛔ AR avatar stack
+- [x] Ambilight (EV-pulse remake; stock pulses AE/ISO per ambi_* params) — ✅ video landed
+- [x] Teleprompter overlay — ✅ toggle+scroll (adb-logged)
+- [x] Motion photos (still + clip) — ✅ both landed
+- [x] Ultra HDR HEIC — 🔶 JPEG fallback verified (public HEIC sizes empty on AOSP; vendor scaler configs exist in HAL)
+
+## Platform / compliance
+- [x] Lens switch / torch / zoom / front-back — ✅
+- [x] Face-unlock session — N/A (system surface)
+- [x] Native libs clean-room remake (micam-native: blur/document/colorfix/watermark/LOP/hand/YUV) — ✅ JNI on-device PASS
+- [x] 16 KB alignment (all 64-bit libs verified 0x4000 from CI artifacts) — ✅
+- [x] Verbose logging (V/ lines, adb-toggleable) — ✅
+- [x] Adb control surface (no touch needed) + tap-free harness — ✅
+- [ ] Live subject tests: QR scan, smile capture, beauty framing, gesture palm, TrackFocus — 👤 owner-front
+- [ ] Emulator-smoke CI green — ⛔ runner boot timeouts ×4 (manual-only documented)
+- [ ] Dolly/ProVid/TimeFreeze on-device passes — 👤 via adb when handset free
+
+Detail per row (mechanism, evidence, strategy): `re-camera-app/docs/feature-matrix.md`.
+Verification evidence: `verification/lisa-2026-12-14/`.
