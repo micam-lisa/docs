@@ -143,3 +143,15 @@ HDR bracket (`*_hdr.jpg`), clone composite (`*_clone.jpg`), panorama
 (`*_stitched.jpg`), timelapse frames (TL_*.jpg), document capture
 (Doc=Binary warp path), ambilight-pulse video (4.8 MB mp4).
 Verbose logging (`V/` lines) confirmed in logcat during all of the above.
+
+
+## Software-EIS fallback + dual-video probe (2026-12-15, later)
+
+- Forced SW fallback via adb (`cmd sw on`): negotiator override logged
+  (`SOFTWARE_FALLBACK … forced SW fallback via adb cmd sw (HW available:
+  HARDWARE_ON)`), gyro compensation started, CSV log written and growing
+  (16 KB → 51 KB over ~15 s in `files/eis_logs/`). `cmd sw off` restores
+  `HARDWARE_ON` (status confirms). SW path verified on hardware.
+- Concurrent-stream probe: `availableConcurrentStreamCombinations` absent
+  (count 0) on all 8 cameras → concurrent dual-video sessions are not
+  advertised by this HAL build; dual-video stays not-ported (documented).
